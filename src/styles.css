@@ -382,52 +382,59 @@ footer a:hover { color: var(--primary); background-size: 100% 2px }
 }
 
 /* =====================================================================
-   Home tipo "aplicación": intro + pestañas tipo carpeta + accesos
+   Home tipo aplicación: pestañas en la barra superior, contenido por pestaña
    ===================================================================== */
-.intro { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem; max-width: 760px }
-.intro h1 { font-size: clamp(1.9rem, 4vw, 2.9rem) }
-.intro .lead { margin-bottom: 0 }
-
-.home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; padding-bottom: 5rem }
-.home-grid .access { position: sticky; top: 6rem }
-
-/* Contenedor de pestañas */
-.workspace { border-radius: 20px; overflow: hidden; scroll-margin-top: 6rem; padding-bottom: 0 }
-.anchor { position: absolute; top: -6rem }
-
-/* Barra de pestañas: fondo gris translúcido con línea inferior */
-.tablist {
-  position: relative; display: flex; gap: .25rem; padding: .45rem .45rem 0; overflow-x: auto; scrollbar-width: none;
-  background: var(--tablist-bg);
-  border-bottom: 1px solid var(--line);
+:root {
+  --seg-bg: rgba(15, 23, 42, .05);
+  --seg-hover: rgba(255, 255, 255, .6);
+  --seg-active: #fff;
+  --well: rgba(248, 250, 252, .85);
+  --input-bg: #fff;
+  --input-border: rgba(15, 23, 42, .14);
 }
-.tablist::-webkit-scrollbar { display: none }
+.dark {
+  --seg-bg: rgba(255, 255, 255, .05);
+  --seg-hover: rgba(255, 255, 255, .07);
+  --seg-active: rgba(255, 255, 255, .13);
+  --well: rgba(255, 255, 255, .03);
+  --input-bg: rgba(255, 255, 255, .05);
+  --input-border: rgba(255, 255, 255, .14);
+}
+.dark .field select option { background: #111827 }
+
+/* ----- Pestañas en la barra superior (control segmentado) ----- */
+.tabs { display: flex }
+.tabs-top { margin-inline: auto; gap: .2rem; padding: .25rem; border-radius: 999px; background: var(--seg-bg); box-shadow: inset 0 1px 2px rgba(15, 23, 42, .06) }
+.nav .actions { margin-left: 0 }
 .tab {
-  position: relative; display: inline-flex; align-items: center; gap: .5rem; flex: none;
-  padding: .7rem 1.1rem; margin-bottom: -1px;
-  border: 1px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0;
-  background: transparent; color: var(--muted); font: 500 .95rem var(--sans); cursor: pointer;
-  transition: background .2s, color .2s;
+  display: inline-flex; align-items: center; gap: .45rem; flex: none;
+  padding: .5rem 1rem; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); font: 500 .92rem var(--sans); white-space: nowrap; cursor: pointer;
+  transition: background .25s, color .25s, box-shadow .25s;
 }
 .tab-ico { display: grid; place-items: center; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1) }
-.tab-ico svg { width: 18px; height: 18px }
-.tab:hover { background: var(--tab-hover); color: var(--text) }
+.tab-ico svg { width: 17px; height: 17px }
+.tab:hover { background: var(--seg-hover); color: var(--text) }
 .tab:hover .tab-ico { transform: translateY(-2px) }
-/* Pestaña activa: mismo fondo que el panel y sin borde inferior -> parece "unida" a él */
-.tab[aria-selected="true"] {
-  background: var(--tab-active); color: var(--text); font-weight: 650;
-  border-color: var(--line); box-shadow: 0 -1px 0 var(--hl) inset;
-}
+.tab[aria-selected="true"] { background: var(--seg-active); color: var(--text); font-weight: 650; box-shadow: 0 1px 2px rgba(15, 23, 42, .1), 0 4px 12px -6px rgba(15, 23, 42, .25), inset 0 1px 0 var(--hl) }
 .tab[aria-selected="true"] .tab-ico { color: var(--primary) }
-.tab:focus-visible { outline-offset: -3px }
 
-/* Panel */
-.tabpanel { padding: 1.5rem; background: var(--tab-active); animation: panel-in .35s var(--ease) }
-.tabpanel:focus-visible { outline-offset: -3px }
-@keyframes panel-in { from { opacity: 0; transform: translateY(6px) } }
-.panel-head { margin-bottom: 1.25rem }
-.panel-head h2 { margin: 0 0 .35rem; font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em }
-.panel-head p { margin: 0; color: var(--muted); max-width: 62ch }
+/* ----- Barra inferior de pestañas (solo móvil) ----- */
+.bottom-bar { display: none; position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 55; padding: .35rem; border-radius: 22px }
+.tabs-bottom { gap: .25rem }
+.tabs-bottom .tab { flex: 1; flex-direction: column; gap: .15rem; padding: .5rem .25rem; border-radius: 16px; font-size: .75rem }
+.tabs-bottom .tab-ico svg { width: 20px; height: 20px }
+.tabs-bottom .tab[aria-selected="true"] { background: var(--primary-soft); color: var(--primary); box-shadow: none }
+
+/* ----- Contenido ----- */
+.home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; padding: 2.5rem 0 5rem }
+.home-grid .access { position: sticky; top: 6rem }
+.tabpanel { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 20px; animation: panel-in .4s var(--ease) }
+.tabpanel:focus { outline: none }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px) } }
+.panel-head { margin-bottom: 1.5rem }
+.panel-head h1 { margin: .4rem 0 .5rem; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15 }
+.panel-head .lead { margin: 0; max-width: 60ch }
 
 /* Filtros */
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem; align-items: end; padding: 1.1rem; border-radius: 14px; background: var(--well); border: 1px solid var(--line) }
@@ -455,26 +462,45 @@ footer a:hover { color: var(--primary); background-size: 100% 2px }
 .steps div > span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45 }
 .panel-actions { margin-top: 1.25rem }
 
-/* Colores propios de las pestañas */
-:root { --tablist-bg: rgba(241, 245, 249, .55); --tab-hover: rgba(255, 255, 255, .55); --tab-active: rgba(255, 255, 255, .78); --well: rgba(248, 250, 252, .85); --input-bg: #fff; --input-border: rgba(15, 23, 42, .14) }
-.dark { --tablist-bg: rgba(255, 255, 255, .03); --tab-hover: rgba(255, 255, 255, .06); --tab-active: rgba(17, 25, 45, .72); --well: rgba(255, 255, 255, .03); --input-bg: rgba(255, 255, 255, .05); --input-border: rgba(255, 255, 255, .14) }
-.dark .field select option { background: #111827 }
+/* =====================================================================
+   Responsive de la barra con pestañas
+   ===================================================================== */
+.menu-toggle { display: none }
+.is-compact .nav { width: min(1140px, 100%) }
 
+/* Portátil pequeño: "Acceso Centros" pasa al menú */
+@media (max-width: 1239px) {
+  .menu-toggle { display: grid }
+  .actions .btn-ghost { display: none }
+  .is-compact .nav { width: min(900px, 100%) }
+  .mobile-menu { left: auto; right: 1.5rem; width: 320px; margin: 0 }
+}
+@media (min-width: 1000px) and (max-width: 1239px) {
+  .menu-login { display: none } /* el login sigue en la barra */
+}
+/* Tablet: también el login pasa al menú; las pestañas siguen arriba */
 @media (max-width: 999px) {
+  .actions .header-cta { display: none }
+  .is-compact .nav { width: min(640px, 100%) }
   .home-grid { grid-template-columns: 1fr }
   .home-grid .access { position: static }
 }
+/* Móvil: pestañas abajo, tipo app */
+@media (max-width: 699px) {
+  .tabs-top { display: none }
+  .nav .actions { margin-left: auto }
+  .bottom-bar { display: block }
+  .is-compact .nav { width: min(360px, 100%) }
+  .mobile-menu { left: .5rem; right: .5rem; width: auto; margin-inline: auto }
+  .home-grid { padding-top: 1.5rem }
+  footer { padding-bottom: 7rem }
+  .assistant { bottom: 6rem }
+}
 @media (max-width: 559px) {
-  .intro { padding-top: 2rem }
-  .tab { flex: 1; justify-content: center; padding: .65rem .5rem; font-size: .9rem }
-  .tab-extra { display: none }
   .tabpanel { padding: 1.1rem }
   .filters { padding: .9rem }
   .filters-submit { justify-self: stretch; justify-content: center }
+  .assistant { right: 1rem; bottom: 5.75rem }
 }
-
-/* Tablet: el login ya está en la barra; el menú solo lleva lo que falta y sale bajo su botón */
-@media (min-width: 560px) and (max-width: 999px) {
-  .menu-login { display: none }
-  .mobile-menu { left: auto; right: 1.5rem; width: 320px; margin: 0 }
-}
+/* Barra inferior: cristal más opaco para que se lea sobre el contenido */
+.bottom-bar.glass { background: var(--panel); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%) }

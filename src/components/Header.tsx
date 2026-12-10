@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { FlowButton } from '@/components/ui/flow-button'
+import { TabList } from '@/tabs'
 
 function toggleTheme() {
   const dark = document.documentElement.classList.toggle('dark')
@@ -15,10 +16,10 @@ function toggleTheme() {
 /**
  * Barra superior fija:
  * - Se encoge al bajar y vuelve a su tamaño al subir (position: fixed -> sin CLS).
- * - Solo accesos de cuenta + tema: las secciones (ofertas, CV, centros) viven en las pestañas de la home.
- * - En pantallas estrechas, los accesos pasan a un menú desplegable.
+ * - Pestañas principales (Ofertas, CV con IA, Centros) en el centro; el contenido cambia según la activa.
+ * - En móvil las pestañas pasan a una barra inferior y los accesos a un menú desplegable.
  */
-export function Header() {
+export function Header({ active, select }: { active: number; select: (i: number) => void }) {
   const [compact, setCompact] = useState(false)
   const [open, setOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
@@ -71,6 +72,7 @@ export function Header() {
         <a className="logo" href="/" aria-label="ImpulsaFP, inicio">
           <i aria-hidden="true">I</i>ImpulsaFP
         </a>
+        <TabList active={active} select={select} variant="top" />
         <div className="actions">
           <a className="btn btn-ghost" href="acceso-instituciones.html">Acceso Centros / Instituciones</a>
           <FlowButton

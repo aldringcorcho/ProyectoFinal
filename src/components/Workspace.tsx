@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { FlowButton } from '@/components/ui/flow-button'
-import { IconBriefcase, IconDoc, IconSchool } from './Icons'
-
-type Tab = { id: string; label: ReactNode; icon: ReactNode; content: ReactNode }
+import { TABS } from '@/tabs'
 
 const STACK = ['HTML / CSS', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'MySQL']
 
@@ -12,8 +10,9 @@ function OfertasPanel() {
   return (
     <>
       <div className="panel-head">
-        <h2>Ofertas de prácticas FCT y empleo junior</h2>
-        <p>Vacantes de pymes tecnológicas que no exigen experiencia previa. Filtra por tu stack y postúlate con tu CV.</p>
+        <p className="eyebrow">Prácticas FCT · Empleo junior</p>
+        <h1>Ofertas de prácticas FCT y empleo junior</h1>
+        <p className="lead">Vacantes de pymes tecnológicas que no exigen experiencia previa. Filtra por tu stack y postúlate con tu CV.</p>
       </div>
       <form className="filters" action="ofertas.html" method="get">
         <div className="field">
@@ -55,8 +54,9 @@ function CvPanel() {
   return (
     <>
       <div className="panel-head">
-        <h2>Currículum técnico con IA</h2>
-        <p>Tus proyectos primero. Si vienes de otro sector, esa experiencia se integra como competencias transversales.</p>
+        <p className="eyebrow">Tu currículum</p>
+        <h1>Currículum técnico con IA</h1>
+        <p className="lead">Tus proyectos primero. Si vienes de otro sector, esa experiencia se integra como competencias transversales.</p>
       </div>
       <ol className="steps">
         {steps.map((s, i) => (
@@ -80,8 +80,9 @@ function CentrosPanel() {
   return (
     <>
       <div className="panel-head">
-        <h2>Buscador de centros formativos</h2>
-        <p>Encuentra dónde estudiar, consulta planes de estudio y pide información directamente al centro.</p>
+        <p className="eyebrow">Formación</p>
+        <h1>Buscador de centros formativos</h1>
+        <p className="lead">Encuentra dónde estudiar, consulta planes de estudio y pide información directamente al centro.</p>
       </div>
       <form className="filters" action="centros.html" method="get">
         <div className="field">
@@ -121,81 +122,29 @@ function CentrosPanel() {
   )
 }
 
-const TABS: Tab[] = [
-  { id: 'ofertas', label: 'Ofertas', icon: <IconBriefcase />, content: <OfertasPanel /> },
-  { id: 'cv', label: <><span className="tab-extra">Generador de </span>CV</>, icon: <IconDoc />, content: <CvPanel /> },
-  { id: 'centros', label: 'Centros', icon: <IconSchool />, content: <CentrosPanel /> },
-]
+const PANELS: Record<string, ReactNode> = {
+  ofertas: <OfertasPanel />,
+  cv: <CvPanel />,
+  centros: <CentrosPanel />,
+}
 
-/**
- * Pestañas tipo "carpeta": la activa se une al panel.
- * Accesible (patrón WAI-ARIA Tabs): flechas ←/→, Inicio/Fin, y se sincroniza con el #hash de la URL
- * para que los enlaces de la barra superior (#ofertas, #cv, #centros) abran su pestaña.
- */
-export function Workspace() {
-  const [active, setActive] = useState(0)
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
-
-  useEffect(() => {
-    const fromHash = () => {
-      const i = TABS.findIndex((t) => `#${t.id}` === window.location.hash)
-      if (i >= 0) setActive(i)
-    }
-    fromHash()
-    window.addEventListener('hashchange', fromHash)
-    return () => window.removeEventListener('hashchange', fromHash)
-  }, [])
-
-  const select = (i: number, focus = false) => {
-    setActive(i)
-    history.replaceState(null, '', `#${TABS[i].id}`)
-    if (focus) tabRefs.current[i]?.focus()
-  }
-
-  const onKeyDown = (e: KeyboardEvent) => {
-    const last = TABS.length - 1
-    const next = { ArrowRight: active === last ? 0 : active + 1, ArrowLeft: active === 0 ? last : active - 1, Home: 0, End: last }[e.key]
-    if (next === undefined) return
-    e.preventDefault()
-    select(next, true)
-  }
-
+/** Contenido de la pestaña activa. Las pestañas están en la barra superior (y abajo en móvil). */
+export function Workspace({ active }: { active: number }) {
   return (
-    <section className="workspace glass" aria-label="Herramientas de ImpulsaFP">
-      {/* Anclas visibles para los enlaces de la barra (#ofertas, #cv, #centros): llevan aquí y abren su pestaña */}
-      {TABS.map((t) => <span key={t.id} id={t.id} className="anchor" />)}
-      <div className="tablist" role="tablist" aria-label="Herramientas" onKeyDown={onKeyDown}>
-        {TABS.map((t, i) => (
-          <button
-            key={t.id}
-            ref={(el) => { tabRefs.current[i] = el }}
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            aria-selected={active === i}
-            aria-controls={`panel-${t.id}`}
-            tabIndex={active === i ? 0 : -1}
-            className="tab"
-            onClick={() => select(i)}
-          >
-            <span className="tab-ico" aria-hidden="true">{t.icon}</span>
-            <span>{t.label}</span>
-          </button>
-        ))}
-      </div>
+    <>
       {TABS.map((t, i) => (
-        <div
+        <section
           key={t.id}
           role="tabpanel"
           id={`panel-${t.id}`}
           aria-labelledby={`tab-${t.id}`}
-          className="tabpanel"
+          className="tabpanel glass"
           hidden={active !== i}
-          tabIndex={0}
+          tabIndex={-1}
         >
-          {t.content}
-        </div>
+          {PANELS[t.id]}
+        </section>
       ))}
-    </section>
+    </>
   )
 }
