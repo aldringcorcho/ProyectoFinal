@@ -97,15 +97,18 @@ body {
   min-height: 100vh;
   color: var(--text);
   font: 400 1rem/1.6 var(--sans);
-  /* Manchas de color suaves: el cristal necesita algo detrás para refractar */
+  background: var(--bg);
+  transition: background-color .3s, color .3s;
+}
+/* Manchas de color suaves en una capa fija aparte: se pinta una vez y no al hacer scroll
+   (background-attachment: fixed obligaba a repintar toda la pantalla) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(38vmax 30vmax at 8% 8%, var(--blob-1), transparent 70%),
     radial-gradient(34vmax 28vmax at 92% 18%, var(--blob-2), transparent 70%),
     radial-gradient(40vmax 30vmax at 70% 85%, var(--blob-3), transparent 70%),
-    radial-gradient(30vmax 24vmax at 15% 80%, var(--blob-4), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
-  transition: background-color .3s, color .3s;
+    radial-gradient(30vmax 24vmax at 15% 80%, var(--blob-4), transparent 70%);
 }
 .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--fill); color: #fff; padding: .6rem 1rem; border-radius: 10px; font-weight: 600 }
