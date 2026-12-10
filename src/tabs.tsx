@@ -22,9 +22,17 @@ export function useActiveTab() {
       const i = TABS.findIndex((t) => `#${t.id}` === window.location.hash)
       if (i >= 0) setActive(i)
     }
+    // Enlaces internos (#ofertas, #cv, #centros) desde cualquier sección: cambian de
+    // pestaña y suben al hero, donde se ve su contenido.
+    const onHashChange = () => {
+      const i = TABS.findIndex((t) => `#${t.id}` === window.location.hash)
+      if (i < 0) return
+      setActive(i)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
     fromHash()
-    window.addEventListener('hashchange', fromHash)
-    return () => window.removeEventListener('hashchange', fromHash)
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
   const select = useCallback((i: number) => {

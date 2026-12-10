@@ -265,8 +265,6 @@ h2.title { margin: .5rem 0 2rem; font-size: clamp(1.5rem, 3vw, 2rem); letter-spa
 
 /* ===== Footer ===== */
 footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.2rem; color: var(--muted); font-size: .9rem }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center }
-footer nav { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem }
 /* Subrayado que crece de izquierda a derecha */
 footer a { display: inline-block; padding: .4rem 0; background: linear-gradient(var(--primary), var(--primary)) 0 85% / 0 2px no-repeat; transition: color .2s, background-size .35s var(--ease) }
 footer a:hover { color: var(--primary); background-size: 100% 2px }
@@ -367,7 +365,6 @@ footer a:hover { color: var(--primary); background-size: 100% 2px }
   .cta > * { flex: 1 1 auto; justify-content: center }
   section { padding-bottom: 3.5rem }
   .card { padding: 1.3rem }
-  footer .wrap { flex-direction: column; align-items: flex-start }
   footer { padding-bottom: 6rem } /* que el botón flotante no tape el pie */
   .assistant { right: 1rem; bottom: 1rem }
   .assistant-fab { width: 54px; height: 54px }
@@ -565,3 +562,126 @@ footer a:hover { color: var(--primary); background-size: 100% 2px }
 .tabpanel.glass, .access.glass { background: linear-gradient(155deg, var(--glass-a), var(--glass-c)), var(--card-tint) }
 :root { --card-tint: rgba(255, 255, 255, .35) }
 .dark { --card-tint: rgba(15, 23, 42, .35) }
+
+/* =====================================================================
+   Secciones de la home: hero visual, producto, funcionalidades,
+   beneficios, CTA final y footer
+   ===================================================================== */
+
+/* ----- Recurso visual del hero (HTML/CSS, sin imágenes) ----- */
+.hero-visual {
+  display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+  padding: 1.5rem; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(155deg, var(--glass-a), var(--glass-c)), var(--card-tint);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.hv-cv, .hv-offer, .hv-school {
+  position: relative; border-radius: 14px; background: var(--input-bg);
+  border: 1px solid var(--line); box-shadow: 0 10px 24px -16px var(--shadow);
+}
+.hv-cv { display: grid; gap: .6rem; padding: 1.1rem; transform: rotate(-1.5deg) }
+.hv-cv-head { display: flex; align-items: center; gap: .7rem }
+.hv-cv-head strong { display: block; font-size: .95rem }
+.hv-cv-head span span { display: block; color: var(--muted); font-size: .8rem }
+.hv-avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: .85rem }
+.hv-line { display: block; height: 8px; border-radius: 99px; background: var(--seg-bg) }
+.hv-line.short { width: 65% }
+.hv-chips { display: flex; flex-wrap: wrap; gap: .35rem }
+.hv-chips span { padding: .2rem .6rem; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: .75rem; font-weight: 600 }
+.hv-badge { display: inline-flex; align-items: center; gap: .35rem; justify-self: start; padding: .3rem .65rem; border-radius: 99px; background: rgba(22, 163, 74, .12); color: #15803D; font-size: .78rem; font-weight: 650 }
+.dark .hv-badge { color: #4ADE80 }
+.hv-badge svg { width: 14px; height: 14px }
+.hv-offer { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .9rem 1rem; margin-left: 1.5rem; transform: rotate(1deg) }
+.hv-offer strong { display: block; font-size: .9rem }
+.hv-offer span span { display: flex; align-items: center; gap: .25rem; color: var(--muted); font-size: .8rem }
+.hv-offer span span svg { width: 13px; height: 13px }
+.hv-match { margin-left: auto; padding: .25rem .6rem; border-radius: 99px; background: var(--fill); color: #fff; font-size: .72rem; font-weight: 650 }
+.hv-school { display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; margin-right: 2rem; font-size: .85rem; font-weight: 600 }
+.hv-school .ico, .hv-offer .ico { width: 36px; height: 36px }
+.hv-school .ico svg, .hv-offer .ico svg { width: 19px; height: 19px }
+
+/* ----- Secciones ----- */
+.section { padding: 1rem 0 5rem }
+.section-head { max-width: 760px; margin-bottom: 2rem }
+.section-head .title { margin: .5rem 0 .75rem }
+.section-head .lead { margin: 0 }
+h3 { font-weight: 650 }
+
+.product-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch }
+.problem { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 20px; background: linear-gradient(155deg, var(--glass-a), var(--glass-c)), var(--card-tint); -webkit-backdrop-filter: none; backdrop-filter: none }
+.problem h3 { margin: 0 0 .5rem; font-size: 1.1rem }
+.problem p { margin: 0 0 1.5rem; color: var(--muted) }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem }
+.checks li { display: flex; gap: .6rem; align-items: flex-start; color: var(--muted) }
+.checks svg { flex: none; width: 18px; height: 18px; margin-top: .2rem; color: var(--primary) }
+.checks.small { gap: .4rem; margin-top: 1rem }
+.checks.small li { font-size: .9rem }
+.product-grid .access { display: flex; flex-direction: column }
+.access h3 { margin: 0 0 1rem; font-size: 1.1rem }
+.product-grid .access ul { flex: 1; grid-auto-rows: 1fr }
+.product-grid .access li { display: flex }
+.product-grid .access li > a { flex: 1 }
+
+/* Tarjetas de funcionalidades */
+.feature-list { list-style: none; margin: 0; padding: 0 }
+.feature-list .card { background: linear-gradient(155deg, var(--glass-a), var(--glass-c)), var(--card-tint); transition: transform .35s var(--ease), box-shadow .35s }
+.feature-list .card:hover { transform: translateY(-4px); box-shadow: inset 1.5px 1.5px 1px -.5px var(--hl), 0 0 0 1px var(--ring), 0 22px 40px -22px var(--ring) }
+.feature-list .card p { flex: none }
+.feature-list .checks { flex: 1 }
+.more { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.25rem; color: var(--primary); font-weight: 650; padding: .35rem 0 }
+.more span { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1) }
+.more:hover span, .card:hover .more span { transform: translateX(5px) }
+.more:hover { text-decoration: underline; text-underline-offset: 4px }
+
+/* Beneficios */
+.benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem }
+.benefit { padding: 1.4rem; border-radius: var(--r); border: 1px solid var(--line); background: var(--card-tint); transition: border-color .25s, transform .35s var(--ease) }
+.benefit:hover { border-color: var(--ring); transform: translateY(-3px) }
+.benefit .ico { margin-bottom: .9rem }
+.benefit h3 { margin: 0 0 .4rem; font-size: 1.02rem }
+.benefit p { margin: 0; color: var(--muted); font-size: .93rem }
+
+/* CTA final */
+.cta-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: 24px;
+  background: linear-gradient(135deg, rgba(30, 64, 175, .10), rgba(20, 184, 166, .08)), linear-gradient(155deg, var(--glass-a), var(--glass-c));
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.cta-band h2 { margin: 0 0 .5rem; font-size: clamp(1.4rem, 2.8vw, 1.9rem); line-height: 1.2; letter-spacing: -.02em }
+.cta-band p { margin: 0; color: var(--muted); max-width: 52ch }
+.cta-band .cta { flex: none }
+
+/* Footer */
+footer { padding: 3rem 0 2rem }
+.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem }
+.footer-brand p { margin: .75rem 0 0; max-width: 32ch; color: var(--muted) }
+.footer-brand .logo { color: var(--text) }
+footer nav h2 { margin: 0 0 .6rem; font-size: .8rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--text) }
+footer nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line) }
+
+/* Responsive de las secciones */
+@media (max-width: 999px) {
+  .product-grid { grid-template-columns: 1fr }
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .footer-grid { grid-template-columns: repeat(3, 1fr) }
+  .footer-brand { grid-column: 1 / -1 }
+  .cta-band { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 559px) {
+  .section { padding-bottom: 3.5rem }
+  .benefits { grid-template-columns: 1fr }
+  .footer-grid { grid-template-columns: 1fr 1fr }
+  .hv-offer { margin-left: .5rem }
+  .hv-school { margin-right: .5rem }
+  .cta-band .cta { width: 100% }
+}
+/* Ajustes finos */
+.cta-band h2, .section-head .title { font-weight: 750 }
+.cta-band::after { display: none }
+.feature-list .checks { align-content: start }
+
+/* Rendimiento: las secciones bajo el hero no se maquetan ni pintan hasta que se acercan
+   a la pantalla (content-visibility). contain-intrinsic-size reserva su altura -> sin CLS. */
+.section, footer { content-visibility: auto; contain-intrinsic-size: auto 720px }
