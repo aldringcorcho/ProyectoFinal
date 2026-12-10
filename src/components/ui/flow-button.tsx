@@ -8,7 +8,6 @@
  * - Colores por variables CSS: se adapta al tema claro/oscuro.
  * - Mismo efecto con el foco del teclado (focus-visible), no solo con hover.
  */
-'use client'
 import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
