@@ -35,6 +35,23 @@ export function Assistant() {
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const fabRef = useRef<HTMLButtonElement>(null)
+  const [alive, setAlive] = useState(false)
+
+  // El botón empieza a flotar con la primera interacción, no durante la carga (rendimiento)
+  useEffect(() => {
+    const wake = () => setAlive(true)
+    const opts = { once: true, passive: true } as const
+    window.addEventListener('scroll', wake, opts)
+    window.addEventListener('pointermove', wake, opts)
+    window.addEventListener('touchstart', wake, opts)
+    window.addEventListener('keydown', wake, { once: true })
+    return () => {
+      window.removeEventListener('scroll', wake)
+      window.removeEventListener('pointermove', wake)
+      window.removeEventListener('touchstart', wake)
+      window.removeEventListener('keydown', wake)
+    }
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -130,7 +147,7 @@ export function Assistant() {
       <button
         ref={fabRef}
         type="button"
-        className={open ? 'assistant-fab is-open' : 'assistant-fab'}
+        className={`assistant-fab${open ? ' is-open' : ''}${alive ? ' is-alive' : ''}`}
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="assistant-panel"

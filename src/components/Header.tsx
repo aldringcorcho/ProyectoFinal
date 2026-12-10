@@ -69,7 +69,7 @@ export function Header({ active, select }: { active: number; select: (i: number)
   return (
     <header ref={headerRef} className={compact && !open ? 'site-header is-compact' : 'site-header'}>
       <nav className="nav glass" aria-label="Principal">
-        <a className="logo" href="/" aria-label="ImpulsaFP, inicio">
+        <a className="logo" href="/" title="Ir al inicio">
           <i aria-hidden="true">I</i>ImpulsaFP
         </a>
         <TabList active={active} select={select} variant="top" />

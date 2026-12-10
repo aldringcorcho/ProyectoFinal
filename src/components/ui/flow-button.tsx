@@ -30,7 +30,7 @@ const SIZE = {
 
 export function FlowButton({ text = 'Modern Button', href, size = 'md', className, onClick, type = 'button' }: FlowButtonProps) {
   const classes = cn(
-    'group relative inline-flex items-center gap-1 overflow-hidden whitespace-nowrap rounded-[100px] border-[1.5px] border-[color:var(--fb-border)] bg-[var(--fb-bg)] font-semibold text-[color:var(--text)] backdrop-blur-md cursor-pointer',
+    'group relative inline-flex items-center gap-1 overflow-hidden whitespace-nowrap rounded-[100px] border-[1.5px] border-[color:var(--fb-border)] bg-[var(--fb-bg)] font-semibold text-[color:var(--text)] cursor-pointer',
     'transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)]',
     'hover:border-transparent hover:text-white hover:rounded-[12px] focus-visible:border-transparent focus-visible:text-white focus-visible:rounded-[12px] active:scale-[0.95]',
     'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--primary)]',
