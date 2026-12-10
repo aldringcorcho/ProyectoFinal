@@ -392,3 +392,95 @@ footer a:hover { color: var(--primary); background-size: 100% 2px }
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
 }
+
+/* =====================================================================
+   Home tipo "aplicación": intro + pestañas tipo carpeta + accesos
+   ===================================================================== */
+.intro { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem; max-width: 760px }
+.intro h1 { font-size: clamp(1.9rem, 4vw, 2.9rem) }
+.intro .lead { margin-bottom: 0 }
+
+.home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; padding-bottom: 5rem }
+.home-grid .access { position: sticky; top: 6rem }
+
+/* Contenedor de pestañas */
+.workspace { border-radius: 20px; overflow: hidden; scroll-margin-top: 6rem; padding-bottom: 0 }
+.anchor { position: absolute; top: -6rem }
+
+/* Barra de pestañas: fondo gris translúcido con línea inferior */
+.tablist {
+  position: relative; display: flex; gap: .25rem; padding: .45rem .45rem 0; overflow-x: auto; scrollbar-width: none;
+  background: var(--tablist-bg);
+  border-bottom: 1px solid var(--line);
+}
+.tablist::-webkit-scrollbar { display: none }
+.tab {
+  position: relative; display: inline-flex; align-items: center; gap: .5rem; flex: none;
+  padding: .7rem 1.1rem; margin-bottom: -1px;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0;
+  background: transparent; color: var(--muted); font: 500 .95rem var(--sans); cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.tab-ico { display: grid; place-items: center; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1) }
+.tab-ico svg { width: 18px; height: 18px }
+.tab:hover { background: var(--tab-hover); color: var(--text) }
+.tab:hover .tab-ico { transform: translateY(-2px) }
+/* Pestaña activa: mismo fondo que el panel y sin borde inferior -> parece "unida" a él */
+.tab[aria-selected="true"] {
+  background: var(--tab-active); color: var(--text); font-weight: 650;
+  border-color: var(--line); box-shadow: 0 -1px 0 var(--hl) inset;
+}
+.tab[aria-selected="true"] .tab-ico { color: var(--primary) }
+.tab:focus-visible { outline-offset: -3px }
+
+/* Panel */
+.tabpanel { padding: 1.5rem; background: var(--tab-active); animation: panel-in .35s var(--ease) }
+.tabpanel:focus-visible { outline-offset: -3px }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px) } }
+.panel-head { margin-bottom: 1.25rem }
+.panel-head h2 { margin: 0 0 .35rem; font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em }
+.panel-head p { margin: 0; color: var(--muted); max-width: 62ch }
+
+/* Filtros */
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem; align-items: end; padding: 1.1rem; border-radius: 14px; background: var(--well); border: 1px solid var(--line) }
+.field { display: grid; gap: .35rem }
+.field label { font-size: .82rem; font-weight: 600; color: var(--muted) }
+.field select, .field input {
+  height: 44px; padding: 0 .85rem; border-radius: 10px; border: 1px solid var(--input-border);
+  background: var(--input-bg); color: var(--text); font: inherit; font-size: .92rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field select { appearance: none; padding-right: 2.2rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .8rem center }
+.field input::placeholder { color: var(--muted); opacity: .8 }
+.field select:hover, .field input:hover { border-color: var(--ring) }
+.field select:focus, .field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring) }
+.filters-submit { justify-self: start; height: 44px; padding-block: 0 }
+
+/* Pasos del CV */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem }
+.steps li { display: flex; gap: .8rem; padding: 1rem; border-radius: 14px; background: var(--well); border: 1px solid var(--line); transition: border-color .2s, transform .3s var(--ease) }
+.steps li:hover { border-color: var(--ring); transform: translateY(-2px) }
+.step-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--fill); color: #fff; font-weight: 700; font-size: .9rem }
+.steps strong { display: block; font-size: .95rem }
+.steps div > span { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45 }
+.panel-actions { margin-top: 1.25rem }
+
+/* Colores propios de las pestañas */
+:root { --tablist-bg: rgba(241, 245, 249, .55); --tab-hover: rgba(255, 255, 255, .55); --tab-active: rgba(255, 255, 255, .78); --well: rgba(248, 250, 252, .85); --input-bg: #fff; --input-border: rgba(15, 23, 42, .14) }
+.dark { --tablist-bg: rgba(255, 255, 255, .03); --tab-hover: rgba(255, 255, 255, .06); --tab-active: rgba(17, 25, 45, .72); --well: rgba(255, 255, 255, .03); --input-bg: rgba(255, 255, 255, .05); --input-border: rgba(255, 255, 255, .14) }
+.dark .field select option { background: #111827 }
+
+@media (max-width: 999px) {
+  .home-grid { grid-template-columns: 1fr }
+  .home-grid .access { position: static }
+}
+@media (max-width: 559px) {
+  .intro { padding-top: 2rem }
+  .tab { flex: 1; justify-content: center; padding: .65rem .5rem; font-size: .9rem }
+  .tab-extra { display: none }
+  .tabpanel { padding: 1.1rem }
+  .filters { padding: .9rem }
+  .filters-submit { justify-self: stretch; justify-content: center }
+}

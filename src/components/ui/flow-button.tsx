@@ -19,6 +19,8 @@ type FlowButtonProps = {
   size?: 'sm' | 'md'
   className?: string
   onClick?: () => void
+  /** Solo para <button>: "submit" para enviar formularios */
+  type?: 'button' | 'submit'
 }
 
 const SIZE = {
@@ -26,7 +28,7 @@ const SIZE = {
   md: 'px-8 py-3 text-[15px]',
 } as const
 
-export function FlowButton({ text = 'Modern Button', href, size = 'md', className, onClick }: FlowButtonProps) {
+export function FlowButton({ text = 'Modern Button', href, size = 'md', className, onClick, type = 'button' }: FlowButtonProps) {
   const classes = cn(
     'group relative inline-flex items-center gap-1 overflow-hidden whitespace-nowrap rounded-[100px] border-[1.5px] border-[color:var(--fb-border)] bg-[var(--fb-bg)] font-semibold text-[color:var(--text)] backdrop-blur-md cursor-pointer',
     'transition-all duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)]',
@@ -71,7 +73,7 @@ export function FlowButton({ text = 'Modern Button', href, size = 'md', classNam
     )
   }
   return (
-    <button type="button" className={classes} onClick={onClick}>
+    <button type={type} className={classes} onClick={onClick}>
       {inner}
     </button>
   )
