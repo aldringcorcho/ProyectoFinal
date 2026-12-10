@@ -7,14 +7,19 @@ import { join, extname } from 'node:path'
 import { gzipSync, constants } from 'node:zlib'
 
 const DIR = 'dist'
-const TEXT = new Set(['.html', '.css', '.js', '.svg', '.txt'])
+// Solo HTML/CSS/JS. llms.txt, sitemap.xml y robots.txt se dejan sin precomprimir para que
+// cualquier cliente (agentes, curl sin --compressed) los lea; Vercel los comprime al vuelo
+// si el cliente lo admite. 404.html tampoco: se sirve en rutas desconocidas, a las que
+// vercel.json no puede añadir la cabecera Content-Encoding.
+const TEXT = new Set(['.html', '.css', '.js'])
+const SKIP = new Set(['404.html'])
 let before = 0, after = 0
 
 function walk(dir) {
   for (const name of readdirSync(dir)) {
     const file = join(dir, name)
     if (statSync(file).isDirectory()) { walk(file); continue }
-    if (!TEXT.has(extname(name))) continue
+    if (!TEXT.has(extname(name)) || SKIP.has(name)) continue
     const raw = readFileSync(file)
     const gz = gzipSync(raw, { level: constants.Z_BEST_COMPRESSION })
     writeFileSync(file, gz)

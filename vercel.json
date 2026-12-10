@@ -1,21 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run vercel-build",
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "source": "/(|about|contact|privacy)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Vary", "value": "Accept, Accept-Encoding" }
+      ]
     },
     {
-      "source": "/(|index\\.html|robots\\.txt|assets/.*\\.(?:js|css|svg))",
-      "headers": [
-        { "key": "Content-Encoding", "value": "gzip" },
-        { "key": "Vary", "value": "Accept-Encoding" }
-      ]
+      "source": "/(|about|contact|privacy)",
+      "missing": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
+      "headers": [{ "key": "Content-Encoding", "value": "gzip" }]
+    },
+    {
+      "source": "/assets/(.*)\\.(js|css)",
+      "headers": [{ "key": "Content-Encoding", "value": "gzip" }]
     }
   ]
 }
