@@ -2,12 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { FlowButton } from '@/components/ui/flow-button'
 
-const LINKS = [
-  { href: '#centros', label: 'Buscador de Centros' },
-  { href: '#ofertas', label: 'Tablón de Ofertas' },
-  { href: '#cv', label: 'Generador de CV' },
-]
-
 function toggleTheme() {
   const dark = document.documentElement.classList.toggle('dark')
   try {
@@ -21,8 +15,8 @@ function toggleTheme() {
 /**
  * Barra superior fija:
  * - Se encoge al bajar y vuelve a su tamaño al subir (position: fixed -> sin CLS).
- * - Botón de tema claro/oscuro.
- * - Menú desplegable en tablet y móvil.
+ * - Solo accesos de cuenta + tema: las secciones (ofertas, CV, centros) viven en las pestañas de la home.
+ * - En pantallas estrechas, los accesos pasan a un menú desplegable.
  */
 export function Header() {
   const [compact, setCompact] = useState(false)
@@ -77,11 +71,6 @@ export function Header() {
         <a className="logo" href="/" aria-label="ImpulsaFP, inicio">
           <i aria-hidden="true">I</i>ImpulsaFP
         </a>
-        <ul className="nav-links">
-          {LINKS.map((l) => (
-            <li key={l.href}><a href={l.href}>{l.label}</a></li>
-          ))}
-        </ul>
         <div className="actions">
           <a className="btn btn-ghost" href="acceso-instituciones.html">Acceso Centros / Instituciones</a>
           <FlowButton
@@ -108,15 +97,9 @@ export function Header() {
       </nav>
 
       <div id="mobile-menu" className={open ? 'mobile-menu glass is-open' : 'mobile-menu glass'} inert={!open}>
-        <ul>
-          {LINKS.map((l) => (
-            <li key={l.href}><a className="menu-link" href={l.href} onClick={close}>{l.label}</a></li>
-          ))}
-        </ul>
-        <div className="menu-sep" />
         <div className="menu-ctas">
           <a className="btn btn-ghost" href="acceso-instituciones.html" onClick={close}>Acceso Centros / Instituciones</a>
-          <FlowButton text="Registrarse / Iniciar sesión" href="acceso.html" onClick={close} />
+          <FlowButton text="Registrarse / Iniciar sesión" href="acceso.html" onClick={close} className="menu-login" />
         </div>
       </div>
     </header>
