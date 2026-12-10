@@ -175,10 +175,7 @@ main { padding-top: 4.5rem }
 .logo:hover i { transform: rotate(-8deg) scale(1.08); border-radius: 50% }
 .nav-links { display: flex; gap: .15rem; list-style: none; margin: 0 0 0 auto; padding: 0; max-width: 520px; overflow: hidden; white-space: nowrap; transition: max-width .5s var(--ease), opacity .3s }
 .nav-links a { position: relative; display: block; padding: .5rem .7rem; border-radius: 8px; color: var(--muted); font-size: .92rem; font-weight: 500; transition: color .2s, background .2s }
-/* Subrayado que crece desde el centro */
-.nav-links a::after { content: ""; position: absolute; left: .7rem; right: .7rem; bottom: .3rem; height: 2px; border-radius: 2px; background: var(--primary); transform: scaleX(0); transition: transform .35s var(--ease) }
 .nav-links a:hover { color: var(--primary); background: var(--primary-soft) }
-.nav-links a:hover::after { transform: scaleX(1) }
 .actions { flex: none; display: flex; gap: .5rem; align-items: center; margin-left: auto }
 
 /* Botones de icono (tema / menú) */
