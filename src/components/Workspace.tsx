@@ -14,7 +14,7 @@ function OfertasPanel() {
         <h1>Ofertas de prácticas FCT y empleo junior</h1>
         <p className="lead">Vacantes de pymes tecnológicas que no exigen experiencia previa. Filtra por tu stack y postúlate con tu CV.</p>
       </div>
-      <form className="filters" action="ofertas.html" method="get">
+      <form className="filters" data-cols="3" action="ofertas.html" method="get">
         <div className="field">
           <label htmlFor="f-tech">Tecnología</label>
           <select id="f-tech" name="tecnologia" defaultValue="">
@@ -84,7 +84,7 @@ function CentrosPanel() {
         <h1>Buscador de centros formativos</h1>
         <p className="lead">Encuentra dónde estudiar, consulta planes de estudio y pide información directamente al centro.</p>
       </div>
-      <form className="filters" action="centros.html" method="get">
+      <form className="filters" data-cols="2" action="centros.html" method="get">
         <div className="field">
           <label htmlFor="c-tipo">Tipo de estudio</label>
           <select id="c-tipo" name="tipo" defaultValue="">

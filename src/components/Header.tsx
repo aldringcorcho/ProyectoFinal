@@ -74,7 +74,6 @@ export function Header({ active, select }: { active: number; select: (i: number)
         </a>
         <TabList active={active} select={select} variant="top" />
         <div className="actions">
-          <a className="btn btn-ghost" href="acceso-instituciones.html">Acceso Centros / Instituciones</a>
           <FlowButton
             text={<><span className="hidden sm:inline">Registrarse / </span>Iniciar sesión</>}
             href="acceso.html"

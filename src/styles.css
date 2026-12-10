@@ -475,9 +475,6 @@ footer a:hover { color: var(--primary); background-size: 100% 2px }
   .is-compact .nav { width: min(900px, 100%) }
   .mobile-menu { left: auto; right: 1.5rem; width: 320px; margin: 0 }
 }
-@media (min-width: 1000px) and (max-width: 1239px) {
-  .menu-login { display: none } /* el login sigue en la barra */
-}
 /* Tablet: también el login pasa al menú; las pestañas siguen arriba */
 @media (max-width: 999px) {
   .actions .header-cta { display: none }
@@ -504,3 +501,47 @@ footer a:hover { color: var(--primary); background-size: 100% 2px }
 }
 /* Barra inferior: cristal más opaco para que se lea sobre el contenido */
 .bottom-bar.glass { background: var(--panel); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%) }
+
+/* =====================================================================
+   Simetría
+   ===================================================================== */
+/* Barra: mismo ancho y mismos bordes que el contenido */
+.site-header { padding-inline: 1.25rem }
+.nav, .is-compact .nav { width: min(1120px, 100%) }
+/* Tres columnas iguales a los lados -> las pestañas quedan centradas de verdad */
+.nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
+.nav .logo { justify-self: start }
+.nav .tabs-top { margin: 0 }
+.nav .actions { justify-self: end; margin: 0 }
+
+/* Las dos columnas del contenido con la misma altura */
+.home-grid { align-items: stretch }
+.home-grid .access { position: static; display: flex; flex-direction: column }
+.home-grid .access ul { flex: 1; grid-auto-rows: 1fr }
+.panels { display: grid }
+
+/* Formularios en rejilla regular; el botón ocupa toda la fila */
+.filters[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.filters[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.filters .filters-submit, .panel-actions > * { grid-column: 1 / -1; justify-self: stretch; justify-content: center; width: 100% }
+
+/* Pasos del CV: siempre 3 iguales, o 1 por fila */
+.steps { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+
+@media (max-width: 699px) {
+  .nav { display: flex; justify-content: space-between }
+  .site-header { padding-inline: 1rem }
+  .steps { grid-template-columns: 1fr }
+}
+@media (max-width: 559px) {
+  .filters[data-cols="3"], .filters[data-cols="2"] { grid-template-columns: 1fr }
+}
+/* Barra equilibrada: a la derecha solo login + tema (o tema + menú); el acceso de
+   instituciones ya está en "Accede según tu perfil" y en el menú */
+@media (max-width: 1239px) {
+  .actions .header-cta { display: none }
+}
+/* Tarjetas de perfil: crecen por igual para llenar la columna, sin huecos */
+.home-grid .access ul { grid-auto-rows: 1fr }
+.home-grid .access li { display: flex }
+.home-grid .access li > a { flex: 1 }
